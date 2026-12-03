@@ -1,0 +1,16 @@
+[
+  {
+    "file": "onet_24_3.zip",
+    "url": "https://www.onetcenter.org/dl_files/database/db_24_3_text.zip",
+    "bytes": 12626482,
+    "sha256": "8882970cbe4fc7c8dc7dc2cbd1b23ca65b5b18393bcb9ae6aafbf972d44f1ac2",
+    "accessed": "2026-10-10"
+  },
+  {
+    "file": "aioe.xlsx",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/AIOE_DataAppendix.xlsx",
+    "bytes": 170359,
+    "sha256": "c123b4c64840aff3568ae6c97256678719b88a74d45b6362dbefb5af34667b95",
+    "accessed": "2026-10-10"
+  }
+]
