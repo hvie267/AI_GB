@@ -19,7 +19,7 @@ Replication code and verification manifest for:
 
 ## Setup and Reproduction
 
-1. **Create and activate a virtual environment (Python 3.12+ recommended):**
+1. **Create and activate a virtual environment (Python 3.12+ recommended; verified on Python 3.14.2):**
    ```bash
    python -m venv .venv
    # On Linux / macOS:
@@ -32,12 +32,12 @@ Replication code and verification manifest for:
    ```bash
    pip install -r requirements.txt
    ```
-   *(To execute the notebook from the command line, also install `jupyter` / `nbconvert` / `ipykernel` if not already present in your environment.)*
+   *(`requirements.txt` pins both the empirical analysis packages and notebook execution dependencies `ipython`, `ipykernel`, `nbconvert`, and `nbformat` for self-contained reproduction across Windows, macOS, and Linux.)*
 
 3. **Run the notebook:**
    Open `analysis.ipynb` in JupyterLab / VS Code and run all cells from top to bottom, or execute via command line:
    ```bash
-   jupyter nbconvert --to notebook --execute --inplace analysis.ipynb
+   python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 analysis.ipynb
    ```
    - On first run, `acquire_sources()` automatically downloads `onet_24_3.zip` (O\*NET 24.3) and `aioe.xlsx` (Felten et al., 2021, Appendix A) into `data/raw/` and strictly verifies both files against the SHA-256 hashes in `data/source_manifest.json`.
    - All intermediate CSV tables and `null_tests.png` (Figure 1) are written to `outputs/`.
@@ -55,6 +55,7 @@ Replication code and verification manifest for:
 | **5. Spatial Autocorrelation (H2) & Job Zone** | Occupation cosine graph (`k=10`), Moran's $I$ permutations, $k$/threshold sensitivity, Job Zone checks | Sections 4.3 & 5.3 | **Figure 1 (right)** |
 | **6. Held-Out Cross-Validation & H3** | 10×5-fold SOC-stratified CV, 5 selection rules (`k=3, 5, 10`), cluster/stratified bootstraps, Holm correction, 83-occupation saturation check | Sections 4.4 & 5.4 | **Table 3** |
 | **7. Target Subset (SOC 11, 13, 15) & RQ5** | Frequency-first shortlist with $P_w$ tie-breaking, lift vs. 691 occupations, AIOE context, top-20 pure-$P_w$ comparison | Sections 3.2, 4.5 & 5.5 | **Table 4** |
+| **8. Automated Reproducibility Verification** | End-to-end assertions of all output files, Tables 1–4, H1–H3, Job Zone, and RQ5 metrics (`reproducibility_check.json`) | All empirical sections | — |
 
 ## Reproducibility Notes
 
